@@ -1,3 +1,236 @@
+# LibraHub – Library Management System
+
+A web-based Library Management System developed using **Laravel and PostgreSQL**. This system helps manage book collections, monitor borrowing transactions, and track returned and overdue books.
+
+## Project Overview
+
+LibraHub is designed to simplify library operations by providing a centralized platform for managing books and borrowing records.
+
+The system allows administrators or library personnel to maintain book records, record book borrowing transactions, process book returns, and monitor the availability of book copies through a dashboard.
+
+## Features
+
+### 1. Dashboard
+- View the total number of books.
+- Monitor available book copies.
+- View currently borrowed books.
+- Track overdue books.
+- View recent borrowing transactions.
+- Quick access to common library operations.
+
+### 2. Books Management
+- Add new books.
+- View all registered books.
+- Edit existing book information.
+- Delete book records.
+- Manage book titles, authors, ISBNs, categories, and available copies.
+- Prevent deletion of books with existing borrowing records.
+
+### 3. Borrowing Management
+- Record new book borrowing transactions.
+- Select books with available copies.
+- Enter borrower names and identification numbers.
+- Set borrowing due dates.
+- Automatically decrease available copies when a book is borrowed.
+- Process book returns.
+- Automatically increase available copies when a book is returned.
+
+### 4. Borrowing Status Tracking
+- **Borrowed** – The book is currently borrowed and has not passed its due date.
+- **Overdue** – The book has not been returned and its due date has passed.
+- **Returned** – The book has already been returned.
+
+### 5. Validation and Business Rules
+- Required field validation.
+- Unique ISBN validation.
+- Valid book selection.
+- Prevent borrowing when no copies are available.
+- Due dates must be later than the current date.
+- Prevent returning an already-returned book.
+- Maintain borrowing history after a book is returned.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| PHP 8.3 | Backend programming language |
+| Laravel 13 | PHP web application framework |
+| PostgreSQL | Relational database management system |
+| HTML5 | Web page structure |
+| CSS3 | Styling and responsive layout |
+| Blade | Laravel templating engine |
+| Eloquent ORM | Database interaction and relationships |
+
+## Installation and Setup
+
+### Prerequisites
+
+Make sure the following are installed:
+
+- PHP 8.3 or compatible Laravel-supported version
+- Composer
+- PostgreSQL
+- pgAdmin (optional, for database management)
+- Git (optional, for cloning the repository)
+
+### Step 1: Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
+cd library-log
+```
+
+### Step 2: Install Dependencies
+
+```bash
+composer install
+```
+
+### Step 3: Configure Environment
+
+Copy the example environment file:
+
+```bash
+copy .env.example .env
+```
+
+Generate the application key:
+
+```bash
+php artisan key:generate
+```
+
+### Step 4: Create the Database
+
+Open PostgreSQL or pgAdmin and create a database named:
+
+```sql
+CREATE DATABASE library_log;
+```
+
+### Step 5: Configure Database Connection
+
+Open the `.env` file and configure your PostgreSQL connection:
+
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=library_log
+DB_USERNAME=postgres
+DB_PASSWORD=your_postgresql_password
+```
+
+Replace `your_postgresql_password` with your own PostgreSQL password.
+
+### Step 6: Run Database Migrations and Seeders
+
+```bash
+php artisan migrate --seed
+```
+
+This creates the required database tables and inserts sample book and borrowing records.
+
+### Step 7: Start the Development Server
+
+```bash
+php artisan serve
+```
+
+Open the application in your browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Database Relationships
+
+The system uses Laravel Eloquent relationships to connect books and borrowing records.
+
+- One book can have multiple borrowing records.
+- Each borrowing record belongs to one book.
+
+**Relationship methods:**
+
+```php
+// Book.php
+public function borrowings()
+{
+    return $this->hasMany(Borrowing::class);
+}
+```
+
+```php
+// Borrowing.php
+public function book()
+{
+    return $this->belongsTo(Book::class);
+}
+```
+
+## Project Structure
+
+```text
+library-log/
+│
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       ├── BookController.php
+│   │       └── BorrowingController.php
+│   │
+│   └── Models/
+│       ├── Book.php
+│       └── Borrowing.php
+│
+├── database/
+│   ├── migrations/
+│   └── seeders/
+│
+├── public/
+│   └── css/
+│       └── style.css
+│
+├── resources/
+│   └── views/
+│       ├── books/
+│       ├── borrowings/
+│       ├── layouts/
+│       └── dashboard.blade.php
+│
+├── routes/
+│   └── web.php
+│
+├── .env.example
+├── artisan
+├── composer.json
+└── README.md
+```
+
+## Developer
+
+**Project Name:** LibraHub – Library Management System
+
+**Project Type:** Web-Based Application
+
+**Framework:** Laravel
+
+**Database:** PostgreSQL
+
+**Purpose:** Academic Project
+
+---
+
+*LibraHub – Making Library Management Easier and More Organized.*
+
+
+
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
